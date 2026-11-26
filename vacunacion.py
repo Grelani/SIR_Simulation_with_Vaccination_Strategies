@@ -24,8 +24,7 @@ def avanzar(estado, tasas, tiempo):
     return tuple(valor + tiempo * tasa for valor, tasa in zip(estado, tasas)) #empareja los estados que es lo que hay ahora, las tasas sin las que nos dicen qué tanto está cambiando esa cantidad 
 
 
-def paso_rk4(estado, tasa_vacunacion):  #Estado es cuántas personas hay en cada grupo, 
-    h = 1.0  # Un día
+def paso_rk4(estado, tasa_vacunacion, h=1.0):
     k1 = calcular_tasas(estado, tasa_vacunacion) #Calcula el estado al inicio del día
     k2 = calcular_tasas(avanzar(estado, k1, h / 2), tasa_vacunacion) #Estima el estado a mitad del día
     k3 = calcular_tasas(avanzar(estado, k2, h / 2), tasa_vacunacion) #Vuelve a estimar el estado a la mitad del día
@@ -38,7 +37,10 @@ def paso_rk4(estado, tasa_vacunacion):  #Estado es cuántas personas hay en cada
     return avanzar(estado, pendiente, h)
 
 
-def simular(preventiva):
+def simular(preventiva, subpasos=1):
+    if not isinstance(subpasos, int) or subpasos < 1:
+        raise ValueError("subpasos debe ser un entero positivo")
+    h = 1.0 / subpasos
     historial=[ESTADO_INICIAL]
     vacunacion_activa=preventiva
     ultimo_dia_con_cambios=0
@@ -54,7 +56,10 @@ def simular(preventiva):
         else:
             tasa = 0.0
 
-        siguiente = paso_rk4(estado, tasa)
+        # Se conserva un solo estado por día, aunque RK4 use pasos más pequeños.
+        siguiente = estado
+        for _ in range(subpasos):
+            siguiente = paso_rk4(siguiente, tasa, h)
         historial.append(siguiente)
 
         if max(abs(nuevo - previo) for previo, nuevo in zip(estado, siguiente)) >= TOLERANCIA: #Evaluará el cambio más grande para comenzar a tener un panorama de cuándo comenzará a haber equilibrio

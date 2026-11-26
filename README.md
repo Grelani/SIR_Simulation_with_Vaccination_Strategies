@@ -81,18 +81,62 @@ The initial conditions are:
 
 ### 5. Numerical Method
 
-The simulation uses the **classical fourth-order Runge–Kutta method (RK4)**
-with a fixed step of one day. Its weighted combination of four slopes
-matches the Taylor expansion of the solution through order four.
+The simulation implements the **classical Runge–Kutta method of order four
+(RK4)** directly in Python. The plot uses a fixed integration step of one day.
+The method combines four slopes to match the Taylor expansion of the solution
+through order four.
 
 Vaccination begins on day 0 in the preventive strategy. In the reactive
 strategy, the threshold of 50 infected people is checked at the start of each
 day. Once active, the vaccination rate is 0.02 per day.
 
-The simulation is in `vacunacion.py`. Install Matplotlib with
-`python -m pip install matplotlib` and run `python main.py` to generate
-`resultados/simulacion_sirv.png`. Git ignores the generated results folder.
+### 6. Implementation
+
+`vacunacion.py` defines the SIRV equations, implements RK4, and stores the
+four population counts for each day. `main.py` runs both vaccination
+strategies and plots eight curves. Solid lines represent preventive
+vaccination, and dashed lines represent reactive vaccination.
+
+Install Matplotlib with `python -m pip install matplotlib`, then run
+`python main.py`. The script saves the plot in
+`resultados/simulacion_sirv.png`. Git ignores this output folder.
 
 The approximate equilibrium is the first iteration
 from which all four daily changes stay below 0.01 people through day 400,
 with at least seven consecutive days below that threshold.
+
+A 400-day simulation horizon was used to observe stabilization in both
+strategies. Extending the simulation to 500 days with the same parameters
+yielded the same approximate equilibrium days: 349 for preventive
+vaccination and 301 for reactive vaccination.
+
+## Results
+
+![SIRV trajectories under preventive and reactive vaccination](docs/simulacion_sirv.png)
+ a
+### Numerical convergence
+
+The RK4 step was halved repeatedly using `simular(preventiva, subpasos=n)`,
+where the step is $h=1/n$ days. The vaccination rule and the evaluation of
+equilibrium stayed on the daily grid. Each run was compared with a reference
+run using $h=1/256$ day. The table reports the maximum absolute difference
+across all four groups and all recorded days, in people.
+
+| RK4 step (days) | Preventive | Reactive |
+| ---: | ---: | ---: |
+| 1 | 1.47e-3 | 7.39e-3 |
+| 0.5 | 9.82e-5 | 4.98e-4 |
+| 0.25 | 6.34e-6 | 3.24e-5 |
+| 0.125 | 4.03e-7 | 2.06e-6 |
+
+The observed order approaches four in both strategies. The total population
+stayed at 1,000 within rounding error, and the approximate equilibrium was
+unchanged at day 349 for preventive vaccination and day 301 for reactive
+vaccination. These checks support numerical consistency. Validation for a
+specific outbreak would require comparison with observed data.
+
+## References
+
+- Marinov and Marinova (2022). [Adaptive SIR model with vaccination](https://www.nature.com/articles/s41598-022-20276-7).
+- Lin et al. (2024). [Quantifying indirect and direct vaccination effects arising in the SIR model](https://pubmed.ncbi.nlm.nih.gov/39288818/).
+- Matrajt and Longini (2010). [Optimizing vaccine allocation at different points in time during an epidemic](https://doi.org/10.1371/journal.pone.0013767).
