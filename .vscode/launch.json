@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "C/C++ Runner: Debug Session",
+      "type": "lldb",
+      "request": "launch",
+      "args": [],
+      "cwd": "/Users/greciaarias/Desktop/LTIC/5° Semestre/Modelado y simulacion/SIVR_Vaccination_Strategies/SIR_Simulation_with_Vaccination_Strategies",
+      "program": "/Users/greciaarias/Desktop/LTIC/5° Semestre/Modelado y simulacion/SIVR_Vaccination_Strategies/SIR_Simulation_with_Vaccination_Strategies/build/Debug/outDebug"
+    }
+  ]
+}

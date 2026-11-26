@@ -81,6 +81,18 @@ The initial conditions are:
 
 ### 5. Numerical Method
 
-We will use the **Runge-Kutta 4(5) method (RK45)** with **solve_ivp** from SciPy
+The simulation uses the **classical fourth-order Runge–Kutta method (RK4)**
+with a fixed step of one day. Its weighted combination of four slopes
+matches the Taylor expansion of the solution through order four.
 
-RK45 automatically adjusts the step size to control numerical error, allowing us to approximate the solutions of the differential equations.
+Vaccination begins on day 0 in the preventive strategy. In the reactive
+strategy, the threshold of 50 infected people is checked at the start of each
+day. Once active, the vaccination rate is 0.02 per day.
+
+The simulation is in `vacunacion.py`. Install Matplotlib with
+`python -m pip install matplotlib` and run `python main.py` to generate
+`resultados/simulacion_sirv.png`. Git ignores the generated results folder.
+
+The approximate equilibrium is the first iteration
+from which all four daily changes stay below 0.01 people through day 400,
+with at least seven consecutive days below that threshold.
