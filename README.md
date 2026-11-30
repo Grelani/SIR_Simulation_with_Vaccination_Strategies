@@ -100,6 +100,9 @@ vaccination, and dashed lines represent reactive vaccination.
 Install Matplotlib with `python -m pip install matplotlib`, then run
 `python main.py`. The script saves the plot in
 `resultados/simulacion_sirv.png`. Git ignores this output folder.
+Run `python main.py --animar` to also save a GIF in
+`resultados/simulacion_sirv.gif`. The animation shows the curves over time
+and reveals each equilibrium marker on its corresponding day.
 
 The approximate equilibrium is the first iteration
 from which all four daily changes stay below 0.01 people through day 400,
@@ -113,7 +116,16 @@ vaccination and 301 for reactive vaccination.
 ## Results
 
 ![SIRV trajectories under preventive and reactive vaccination](docs/simulacion_sirv.png)
- a
+
+![Animation of the SIRV trajectories showing when each strategy reaches approximate equilibrium](docs/simulacion_sirv.gif)
+
+Preventive vaccination reduced the simulated peak from 213.8 to 45.8
+simultaneous infections per 1,000 people, a decrease of about 79%.
+The peaks occurred on day 36 for reactive vaccination and day 41 for
+preventive vaccination. This agrees qualitatively with Matrajt and Longini
+(2010), whose simulations also showed greater mitigation when vaccination
+started earlier. [Figure 3](https://doi.org/10.1371/journal.pone.0013767.g003)
+
 ### Numerical convergence
 
 The RK4 step was halved repeatedly using `simular(preventiva, subpasos=n)`,

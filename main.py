@@ -1,15 +1,36 @@
+from argparse import ArgumentParser
 from pathlib import Path
 
 import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation, PillowWriter
 
 from vacunacion import DIAS, N, simular
 
 
-def main():
+def guardar_animacion(fig, ax, curvas, marcas, ruta):
+    contador = ax.text(0.02, 0.96, "", transform=ax.transAxes, va="top")
+
+    def actualizar(dia):
+        for linea, valores in curvas:
+            linea.set_data(range(dia + 1), valores[:dia + 1])
+        for equilibrio, linea, etiqueta in marcas:
+            linea.set_visible(dia >= equilibrio)
+            etiqueta.set_visible(dia >= equilibrio)
+        contador.set_text(f"Día {dia} de {DIAS}")
+
+    dias = set(range(0, DIAS + 1, 2)) | {DIAS}
+    dias.update(equilibrio for equilibrio, _, _ in marcas)
+    animacion = FuncAnimation(fig, actualizar, frames=sorted(dias))
+    animacion.save(ruta, writer=PillowWriter(fps=16), dpi=70)
+
+
+def main(animar=False):
     fig, ax = plt.subplots(figsize=(11, 6), layout="constrained") #Hoja donde se dibuja la curva
     grupos = ("Susceptibles", "Infectados", "Recuperados", "Vacunados")
     colores = ("#0072B2", "#D55E00", "#009E73", "#8E56A0")
     colores_leyenda = []
+    curvas = []
+    marcas = []
 
     for estrategia, estilo, preventiva, color_texto in (
         ("Preventiva", "-", True, "#005A9C"),
@@ -17,22 +38,24 @@ def main():
     ):
         historial, equilibrio = simular(preventiva)
         for grupo, color, valores in zip(grupos, colores, zip(*historial)):
-            ax.plot(range(DIAS + 1), valores, estilo, color=color,
-                    label=f"{grupo} · {estrategia}")
+            linea, = ax.plot(range(DIAS + 1), valores, estilo, color=color,
+                             label=f"{grupo} · {estrategia}")
+            curvas.append((linea, valores))
             colores_leyenda.append(color_texto)
 
         if equilibrio is None:
             print(f"{estrategia}: equilibrio no observado hasta el día {DIAS}")
         else:
             print(f"{estrategia}: equilibrio aproximado en la iteración {equilibrio}")
-            ax.axvline(equilibrio, color=color_texto, linestyle=":", linewidth=1)
-            ax.text(
+            marca = ax.axvline(equilibrio, color=color_texto, linestyle=":", linewidth=1)
+            etiqueta = ax.text(
                 equilibrio, 0.98,
                 f"{estrategia}\nEquilibrio aprox.\nDía {equilibrio}",
                 transform=ax.get_xaxis_transform(), ha="center", va="top",
                 color=color_texto, fontsize=7,
                 bbox={"facecolor": "white", "edgecolor": "none", "pad": 2},
             )
+            marcas.append((equilibrio, marca, etiqueta))
 
     ax.set(title="Modelo SIRV (RK4) · Vacunación preventiva y reactiva",
            xlabel="Día (una iteración por día)", ylabel="Personas",
@@ -45,7 +68,13 @@ def main():
     ruta = carpeta / "simulacion_sirv.png"
     fig.savefig(ruta, dpi=160)
     print(f"Gráfica guardada en {ruta}")
+    if animar:
+        ruta_gif = carpeta / "simulacion_sirv.gif"
+        guardar_animacion(fig, ax, curvas, marcas, ruta_gif)
+        print(f"Animación guardada en {ruta_gif}")
 
 
 if __name__ == "__main__":
-    main()
+    parser = ArgumentParser()
+    parser.add_argument("--animar", action="store_true", help="Genera también un GIF.")
+    main(animar=parser.parse_args().animar)
