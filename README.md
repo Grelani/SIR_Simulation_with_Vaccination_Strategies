@@ -59,7 +59,7 @@ Compared with a reference step of 1/256 day, halving the RK4 step from 1 day dow
 
 ## AI use disclosure
 
-Grecia Arias used OpenAI Codex, based on GPT-6, for step-by-step explanations and to help implement and debug the Python simulation, generate the plot and animation, run numerical convergence checks, find and discuss relevant articles, and edit this README. The numerical results reported here were computed by the simulation. The cited articles provide the scientific context for interpreting those results.
+OpenAI Codex (GPT-6) assisted with development and documentation.
 
 ## References
 
