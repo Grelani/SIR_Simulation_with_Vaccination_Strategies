@@ -19,12 +19,19 @@ Files are saved in `resultados/`. Matplotlib renders the plot, and Pillow writes
 The SIRV model tracks susceptible, infected, recovered, and vaccinated people in a closed population. Recovery confers lasting immunity, and vaccination is fully effective. The simulation starts at $(S,I,R,V)=(999,1,0,0)$, with transmission rate $\beta=0.3$ and recovery rate $\gamma=0.1$ per day.
 
 $$
-\begin{aligned}
-\frac{dS}{dt} &= -\beta SI/N - \nu(t)S &
-\frac{dI}{dt} &= \beta SI/N - \gamma I \\
-\frac{dR}{dt} &= \gamma I &
-\frac{dV}{dt} &= \nu(t)S
-\end{aligned}
+\frac{dS}{dt} = -\beta\frac{SI}{N} - \nu(t)S
+$$
+
+$$
+\frac{dI}{dt} = \beta\frac{SI}{N} - \gamma I
+$$
+
+$$
+\frac{dR}{dt} = \gamma I
+$$
+
+$$
+\frac{dV}{dt} = \nu(t)S
 $$
 
 The preventive strategy starts vaccinating on day 0. The reactive strategy starts when a daily check finds at least 50 infected people. Once vaccination starts, $\nu(t)=0.02$ per day.
@@ -49,6 +56,10 @@ Approximate equilibrium starts when all four daily changes stay below 0.01 peopl
 ### Numerical convergence
 
 Compared with a reference step of 1/256 day, halving the RK4 step from 1 day down to 1/8 day reduced the maximum difference across groups and days by about 15–16 times per halving. This is consistent with fourth-order convergence. The population remained at 1,000 within rounding error.
+
+## AI use disclosure
+
+Grecia Arias used OpenAI Codex, based on GPT-6, for step-by-step explanations and to help implement and debug the Python simulation, generate the plot and animation, run numerical convergence checks, find and discuss relevant articles, and edit this README. The numerical results reported here were computed by the simulation. The cited articles provide the scientific context for interpreting those results.
 
 ## References
 
