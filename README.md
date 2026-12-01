@@ -36,6 +36,8 @@ $$
 
 The preventive strategy starts vaccinating on day 0. The reactive strategy starts when a daily check finds at least 50 infected people. Once vaccination starts, $\nu(t)=0.02$ per day.
 
+These illustrative parameters define a hypothetical outbreak. The recovery rate implies a mean infectious period of 10 days, and the transmission and recovery rates give $R_0=3$. The reactive threshold corresponds to 5% of the population being infectious at the same time. Both strategies use the same vaccination rate once active, so the comparison focuses on when vaccination begins.
+
 `vacunacion.py` solves the equations with classical fourth-order Runge–Kutta (RK4) using one-day steps by default. `main.py` runs both strategies and produces the plots.
 
 ## Results

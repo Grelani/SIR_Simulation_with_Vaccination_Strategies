@@ -25,37 +25,47 @@ def guardar_animacion(fig, ax, curvas, marcas, ruta):
 
 
 def main(animar=False):
-    fig, ax = plt.subplots(figsize=(11, 6), layout="constrained") #Hoja donde se dibuja la curva
-    grupos = ("Susceptibles", "Infectados", "Recuperados", "Vacunados")
-    colores = ("#0072B2", "#D55E00", "#009E73", "#8E56A0")
+    fig, ax = plt.subplots(figsize=(11, 6), layout="constrained")
+    dias = range(DIAS + 1)
+    grupos = (
+        ("Susceptibles", "#0072B2"),
+        ("Infectados", "#D55E00"),
+        ("Recuperados", "#009E73"),
+        ("Vacunados", "#8E56A0"),
+    )
+    estrategias = (
+        ("Preventiva", "-", True, "#005A9C"),
+        ("Reactiva", "--", False, "#A44200"),
+    )
     colores_leyenda = []
     curvas = []
     marcas = []
 
-    for estrategia, estilo, preventiva, color_texto in (
-        ("Preventiva", "-", True, "#005A9C"),
-        ("Reactiva", "--", False, "#A44200"),
-    ):
+    for estrategia, estilo, preventiva, color_texto in estrategias:
         historial, equilibrio = simular(preventiva)
-        for grupo, color, valores in zip(grupos, colores, zip(*historial)):
-            linea, = ax.plot(range(DIAS + 1), valores, estilo, color=color,
-                             label=f"{grupo} · {estrategia}")
+        for indice, (grupo, color) in enumerate(grupos):
+            # La misma posición de cada estado contiene los datos de este grupo.
+            valores = [estado[indice] for estado in historial]
+            linea = ax.plot(
+                dias, valores, estilo, color=color, label=f"{grupo} · {estrategia}"
+            )[0]
             curvas.append((linea, valores))
             colores_leyenda.append(color_texto)
 
         if equilibrio is None:
             print(f"{estrategia}: equilibrio no observado hasta el día {DIAS}")
-        else:
-            print(f"{estrategia}: equilibrio aproximado en la iteración {equilibrio}")
-            marca = ax.axvline(equilibrio, color=color_texto, linestyle=":", linewidth=1)
-            etiqueta = ax.text(
-                equilibrio, 0.98,
-                f"{estrategia}\nEquilibrio aprox.\nDía {equilibrio}",
-                transform=ax.get_xaxis_transform(), ha="center", va="top",
-                color=color_texto, fontsize=7,
-                bbox={"facecolor": "white", "edgecolor": "none", "pad": 2},
-            )
-            marcas.append((equilibrio, marca, etiqueta))
+            continue
+
+        print(f"{estrategia}: equilibrio aproximado en la iteración {equilibrio}")
+        marca = ax.axvline(equilibrio, color=color_texto, linestyle=":", linewidth=1)
+        etiqueta = ax.text(
+            equilibrio, 0.98,
+            f"{estrategia}\nEquilibrio aprox.\nDía {equilibrio}",
+            transform=ax.get_xaxis_transform(), ha="center", va="top",
+            color=color_texto, fontsize=7,
+            bbox={"facecolor": "white", "edgecolor": "none", "pad": 2},
+        )
+        marcas.append((equilibrio, marca, etiqueta))
 
     ax.set(title="Modelo SIRV (RK4) · Vacunación preventiva y reactiva",
            xlabel="Día (una iteración por día)", ylabel="Personas",
