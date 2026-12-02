@@ -9,7 +9,7 @@ Tested with Python 3.12. Create and activate a virtual environment, then run:
 ```bash
 python -m pip install -r requirements.txt
 python main.py           # Save the plot
-python main.py --animar  # Save the plot and an animated GIF
+python main.py --animar  # Save the plot and a GIFT with the animation
 ```
 
 Files are saved in `resultados/`. Matplotlib renders the plot, and Pillow writes the GIF.
