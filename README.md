@@ -69,10 +69,6 @@ Preventive vaccination lowered the peak by about 79%, consistent with the qualit
 
 Approximate equilibrium starts when all four daily changes stay below 0.01 people through day 400, for at least seven consecutive days. Extending the simulation to 500 days gave the same equilibrium days.
 
-### Numerical convergence
-
-Compared with a reference step of 1/256 day, halving the RK4 step from 1 day down to 1/8 day reduced the maximum difference across groups and days by about 15–16 times per halving. This is consistent with fourth-order convergence. The population remained at 1,000 within rounding error.
-
 ## AI use disclosure
 
 OpenAI Codex (GPT-6) assisted with development and documentation.
