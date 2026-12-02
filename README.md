@@ -34,9 +34,23 @@ $$
 \frac{dV}{dt} = \nu(t)S
 $$
 
+| Symbol | Meaning |
+| --- | --- |
+| $t$ | Time in days. |
+| $S(t)$ | Number of susceptible people at time $t$. |
+| $I(t)$ | Number of people who are currently infectious at time $t$. |
+| $R(t)$ | Number of recovered people at time $t$. |
+| $V(t)$ | Number of vaccinated people at time $t$. |
+| $N$ | Total population, $S+I+R+V=1{,}000$. |
+| $\beta$ | Transmission rate per day. |
+| $\gamma$ | Recovery rate per day. |
+| $\nu(t)$ | Vaccination rate per susceptible person per day at time $t$. |
+
+The derivatives $dS/dt$, $dI/dt$, $dR/dt$, and $dV/dt$ give the rate of change of each group in people per day.
+
 The preventive strategy starts vaccinating on day 0. The reactive strategy starts when a daily check finds at least 50 infected people. Once vaccination starts, $\nu(t)=0.02$ per day.
 
-These illustrative parameters define a hypothetical outbreak. The recovery rate implies a mean infectious period of 10 days, and the transmission and recovery rates give $R_0=3$. The reactive threshold corresponds to 5% of the population being infectious at the same time. Both strategies use the same vaccination rate once active, so the comparison focuses on when vaccination begins.
+These illustrative parameters define a hypothetical outbreak. The recovery rate implies a mean infectious period of 10 days. The basic reproduction number $R_0=\beta/\gamma=3$ is the expected number of secondary infections caused by one infectious person in a fully susceptible population. The reactive threshold corresponds to 5% of the population being infectious at the same time. Both strategies use the same vaccination rate once active, so the comparison focuses on when vaccination begins.
 
 `vacunacion.py` solves the equations with classical fourth-order Runge–Kutta (RK4) using one-day steps by default. `main.py` runs both strategies and produces the plots.
 
