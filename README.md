@@ -67,7 +67,7 @@ These illustrative parameters define a hypothetical outbreak. The recovery rate 
 
 Preventive vaccination lowered the peak by about 79%, consistent with the qualitative effect of earlier vaccination reported by Matrajt and Longini. [Figure 3](https://doi.org/10.1371/journal.pone.0013767.g003)
 
-Approximate equilibrium starts when all four daily changes stay below 0.01 people through day 400, for at least seven consecutive days. Extending the simulation to 500 days gave the same equilibrium days.
+Approximate equilibrium is reached when the daily changes in all four populations (S, I, R, V) remain below 0.01 people for at least seven consecutive days, until the end of the 400-day simulation.
 
 ## AI use disclosure
 
